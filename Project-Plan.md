@@ -1,15 +1,48 @@
 # Overview of the project
 ## Goals
 The goal of the project is to analyse the durian fruit data as same as the paper referenced.
+**research goals**
+* producing a draft genome assembly of the Durio zibethinus Musang King cultivar
+* producing a transcriptome assembly and examining differential expression of different plant organs from two different Durio zibethinus cultivars.
+
+**personal goals**
+* Get familiar with modern bioinformatics tools
+* Deeply understand the methods
+* Re-evaluate the paper’s biological conclusions
 
 ## Type of sample
+* For genome assembly: DNA of stalk in the Durio zibethinus Musang King cultivar.
+* For transcriptome assembly and examining differential expression: RNA from different plant organs of the Musang King cultivar, including ripe fruit arils and stem, leaf, and roots; and RNA from ripe fruit arils of two other durian cultivars (Monthong and Puang Manee).
+
 ## Type of data
+**genome assembly:**
+* generating 18.3 million PacBio single-molecule long reads (average read length of 6.2 kb).
+* using Illumina HiSeq 2500 to create Illumina reads for correcting error of the PacBio reads assembly.
+
+**Transcriptome assembly and examining differential expression:**
+* RNA-seq data (Illumina reads) from the different parts of the plant (leaf, root, stem and aril).
 
 # Which analyses / softwares
+![image](https://user-images.githubusercontent.com/90687628/160499256-b6209e32-4bc7-4869-82f8-4f32ea56ee55.png)
+
+
 
 # Time frame
+![image](https://user-images.githubusercontent.com/90687628/160499177-9082528d-b7ca-43f4-87c0-48824c28daa8.png)
+
+
 ## Attention to checkpoints
+![image](https://user-images.githubusercontent.com/90687628/160499082-abeb79c8-96f3-47f9-a0b2-bcf3023a3faf.png)
+
+
 ## Plan for long running times
+The long running time will be the Genome assembly with Canu (estimated time 17h) and the RNA assembly with Trinity (estimated time 5.5h).
+I plan to run them begin at start of a weekend or run over night.
+And during the long running time, I will try to understand the following analysis and learn more about the software and prepare for next process.
 
 
 # Data management plan
+Keeping the metadata: Storing the metadata, usinh a spreadsheet like Excel.
+Organizing working directory: Data and code should be separated; keep data files with unique and informative names; generate folders or file names that start with a number; data files, especially big data files, should be compressed.
+All code written for this project will be hosted in GitHub.
+
