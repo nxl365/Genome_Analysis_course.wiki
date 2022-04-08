@@ -23,10 +23,12 @@ The goal of the project is to analyse the durian fruit data as same as the paper
 * RNA-seq data (Illumina reads) from the different parts of the plant (leaf, root, stem and aril).
 
 # Pipeline
-![Genome analysis_pipeline](https://user-images.githubusercontent.com/90687628/162429455-31561cc4-0420-4dae-8643-6ddde3959681.jpeg)
+![V2_Genome analysis_pipeline](https://user-images.githubusercontent.com/90687628/162438763-34120500-af5d-4505-99e0-bb3b6a87b2ee.jpeg)
+
 
 # Which analyses / softwares / running time
-![image](https://user-images.githubusercontent.com/90687628/162429625-3d518d4e-4da5-41d9-8197-bc57d73e4b24.png)
+![image](https://user-images.githubusercontent.com/90687628/162439114-efa80766-c5db-4b6f-b834-8af6d898d7a5.png)
+
 
 
 # Attention to checkpoints
