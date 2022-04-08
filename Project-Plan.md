@@ -1,11 +1,11 @@
 # Overview of the project
 ## Goals
 The goal of the project is to analyse the durian fruit data as same as the paper referenced.
-**research goals**
+### **research goals**
 * producing a draft genome assembly of the Durio zibethinus Musang King cultivar
 * producing a transcriptome assembly and examining differential expression of different plant organs from two different Durio zibethinus cultivars.
 
-**personal goals**
+### **personal goals**
 * Get familiar with modern bioinformatics tools
 * Deeply understand the methods
 * Re-evaluate the paper’s biological conclusions
@@ -22,16 +22,14 @@ The goal of the project is to analyse the durian fruit data as same as the paper
 **Transcriptome assembly and examining differential expression:**
 * RNA-seq data (Illumina reads) from the different parts of the plant (leaf, root, stem and aril).
 
-# Which analyses / softwares
-![image](https://user-images.githubusercontent.com/90687628/160499256-b6209e32-4bc7-4869-82f8-4f32ea56ee55.png)
+# Pipeline
+![Genome analysis_pipeline](https://user-images.githubusercontent.com/90687628/162429455-31561cc4-0420-4dae-8643-6ddde3959681.jpeg)
+
+# Which analyses / softwares / running time
+![image](https://user-images.githubusercontent.com/90687628/162429625-3d518d4e-4da5-41d9-8197-bc57d73e4b24.png)
 
 
-
-# Time frame
-![image](https://user-images.githubusercontent.com/90687628/160499177-9082528d-b7ca-43f4-87c0-48824c28daa8.png)
-
-
-## Attention to checkpoints
+# Attention to checkpoints
 ![image](https://user-images.githubusercontent.com/90687628/160499082-abeb79c8-96f3-47f9-a0b2-bcf3023a3faf.png)
 
 
