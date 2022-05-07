@@ -9,8 +9,8 @@ This is a project of course Genome Analysis in my master program, which is based
 **key words:** PacBio, Illumina, Genome Assembly, RNA-Seq, RNA assembly, Differential Expression
 
 ### The main analyses
-● Draft genome assembly of the Durio zibethinus Musang King cultivar using PacBio reads corrected with Illumina reads.
-● Transcriptomics and differential expression of different plant organs from two different Durio zibethinus cultivars.
+* Draft genome assembly of the Durio zibethinus Musang King cultivar using PacBio reads corrected with Illumina reads.
+* Transcriptomics and differential expression of different plant organs from two different Durio zibethinus cultivars.
 
 
 ### Reference
