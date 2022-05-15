@@ -29,8 +29,21 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 
 
 ### * How is the quality of your data?
-### * What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+we use FastQC tool to check quality of trimmed DNA Illumina short reads 
+>SRR6058604_scaffold_11.1P.fastq.gz<br>
+>SRR6058604_scaffold_11.2P.fastq.gz<br>
 
+and only 2 files of untrimmed RNA Illumina short reads(since rest of RNA reads have been trimmed by teacher).
+
+>SRR6040095_scaffold_11.1.fastq.gz<br>
+>SRR6040095_scaffold_11.2.fastq.gz<br>
+
+The DNA Illumina short reads are already trimmed, so the quality is good.<br>
+These raw RNA Illumina short reads's quality is not good, since they haven't been trimmed before; and after trimming, the quality becomes much better.
+
+### * What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+As for the low quality of raw RNA sequence, the un-cutted adapters could be the reason, and if we use them directly, maybe get failure in RNA mapping.
+we can use trimming to trim low quality sequences and adapters.
 ***
 
 # 2. Reads preprocessing
