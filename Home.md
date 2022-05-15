@@ -16,5 +16,5 @@ This is a project of course Genome Analysis in my master program, which is based
 ### Reference
 Teh, Bin Tean, Kevin Lim, etc. ”The Draft Genome of Tropical Fruit Durian (Durio Zibethinus)”. Nature Genetics 49, nr 11 (november 2017): 1633–41. https://doi.org/10.1038/ng.3972.
 
-### Markdown Guide refers to [here](https://www.markdownguide.org/basic-syntax/)
+## Markdown Guide refers to [here](https://www.markdownguide.org/basic-syntax/)
 
