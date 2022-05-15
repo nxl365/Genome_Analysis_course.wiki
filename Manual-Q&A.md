@@ -1,4 +1,4 @@
-# Reads quality control 
+# 1. Reads quality control 
 ## Tools: FastQC
 ### * What is the structure of a FASTQ file?
 For example, here are a paried reads of 2 fq files in this project <br>
@@ -33,7 +33,7 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 
 ***
 
-# Reads preprocessing
+# 2. Reads preprocessing
 ## Trimmomatic
 * How many reads have been discarded after trimming?
 * How can this affect your future analyses and results?
@@ -41,7 +41,7 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 * What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 ***
-# Genome Assembly
+# 3.Genome Assembly
 ## DNA assembly(Canu. Pilon. RepeatMasker)
 ## RNA assembly(Trinity)
 * What information can you get from the plots and reports given by the assembler (if you get any)?
@@ -59,7 +59,7 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 
 ***
 
-# Assembly evaluation
+# 4. Assembly evaluation
 ## QUAST
 * What do measures like N50, N90, etc. mean? How can they help you evaluate the
 * quality of your assembly? Which measure is the best to summarize the quality of
@@ -74,7 +74,7 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 
 
 ***
-# Annotation
+# 5. Annotation
 ## BRAKER. EggNOGmapper
 * What types of features are detected by the software? Which ones are more reliable a priori?
 * How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
@@ -84,7 +84,7 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 * How comparable are the results obtained from two different structural annotation softwares?
 
 ***
-# Mapping
+# 6. Mapping
 ## BWA. STAR
 * What percentage of your reads map back to your contigs? Why do you think that is?
 * What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
@@ -94,13 +94,13 @@ To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_
 * Do you see big differences between replicates?
 
 ***
-# Read counting
+# 7. Read counting
 ## HTSeq
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 * In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
 
 ***
-# Expression analyses
+# 8. Expression analyses
 ## DESeq2 
 * If your expression results differ from those in the published article, why could it be?
 * How do the different samples and replicates cluster together?
