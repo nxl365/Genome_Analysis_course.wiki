@@ -1,4 +1,4 @@
-## I use MobaXterm software in Windows system
+## Use MobaXterm software in Windows system
 
 ## 1. Working on UPPMAX:
 UPPMAX is Uppsala University’s computer cluster for large-scale computation and data storage.
@@ -35,7 +35,7 @@ ln -s /proj/genomeanalysis2022/Genome_Analysis/4_Tean_Teh_2017 /home/nanxi/Genom
 ![image](https://user-images.githubusercontent.com/90687628/168495218-8227d225-2760-49e3-be65-f9151e549f68.png)
 
 
-## Check the Raw Data:
+## 5. Check the Raw Data:
 * The `SRR*number` is SRA accessions. You'd better to keep data files with unique and informative names. The read files with which you will be working are named as their SRA accessions.
  
 * In the raw data directory:<br>
@@ -120,7 +120,7 @@ we have **trimmed DNA illumina short reads** & **DNA pacbio long reads**<br>
 
 ```
 
-## Getting Familiar with Data
+## 6. Getting Familiar with Data
 The data you will be working with comes from the NCBI Sequence Read Archive (SRA), a
 repository of next-generation sequencing data. In order to avoid exceeding our space
 allocations, we have downloaded, trimmed and, in some cases, subsampled these read files
