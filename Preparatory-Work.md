@@ -1,17 +1,17 @@
 ## I use MobaXterm software in Windows system
 
-## Working on UPPMAX:
+## 1. Working on UPPMAX:
 UPPMAX is Uppsala University’s computer cluster for large-scale computation and data storage.
 To connect to UPPMAX from linux:<br>
 `ssh -AX username@rackham.uppmax.uu.se `
 
-## Submit check and cancel bash jobs to the cluster :
+## 2. Submit Check and Cancel Bash Jobs to Cluster :
 `submit -M snowy job.sh `<br>
 `squeue -M snowy -u username`<br>
 `jobinfo -M snowy -u username`<br>
 `scancel -M snowy -u username`
 
-## Working directory structure:
+## 3. Working Directory Structure:
 * An example of an appropriate working directory structure could be the following (note: ‘.gz’ files are compressed; file names followed by “->” are symbolic links):
 <img width="506" alt="image" src="https://user-images.githubusercontent.com/90687628/168495625-3221bb8d-b011-4cd3-b61d-79b56737cfd6.png">
 
@@ -22,7 +22,7 @@ To connect to UPPMAX from linux:<br>
 <img width="514" alt="image" src="https://user-images.githubusercontent.com/90687628/168495572-4ae31608-b7e1-48c2-86e9-b5124e4b924a.png">
 
 
-## Create soft link to my directory:
+## 4. Create Soft Link to My Directory:
 The “raw data” you will use in your projects is stored in the project folder on UPPMAX `/proj/genomeanalysis2022/Genome_Analysis/4_Tean_Teh_2017/`<br>
 These files are very big, so do not move/copy them to your home or they will use up a very
 large part of the total disk space you have. Instead, create soft links to them using `ln -s`<br>
@@ -35,7 +35,7 @@ ln -s /proj/genomeanalysis2022/Genome_Analysis/4_Tean_Teh_2017 /home/nanxi/Genom
 ![image](https://user-images.githubusercontent.com/90687628/168495218-8227d225-2760-49e3-be65-f9151e549f68.png)
 
 
-## Check the raw data we have:
+## Check the Raw Data:
 * The `SRR*number` is SRA accessions. You'd better to keep data files with unique and informative names. The read files with which you will be working are named as their SRA accessions.
  
 * In the raw data directory:<br>
@@ -120,7 +120,7 @@ we have **trimmed DNA illumina short reads** & **DNA pacbio long reads**<br>
 
 ```
 
-## Getting familiar with your data
+## Getting Familiar with Data
 The data you will be working with comes from the NCBI Sequence Read Archive (SRA), a
 repository of next-generation sequencing data. In order to avoid exceeding our space
 allocations, we have downloaded, trimmed and, in some cases, subsampled these read files
