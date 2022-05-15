@@ -1,5 +1,5 @@
 # Reads quality control 
-## FastQC
+## Tools: FastQC
 ### * What is the structure of a FASTQ file?
 For example, here are a paried reads of 2 fq files in this project <br>
 `RNA_short_trimmed_1P.fq.gz`
