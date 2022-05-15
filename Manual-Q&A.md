@@ -1,9 +1,35 @@
 # Reads quality control 
 ## FastQC
-* What is the structure of a FASTQ file?
-* How is the quality of the data stored in the FASTQ files? How are paired reads identified?
-* How is the quality of your data?
-* What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+### * What is the structure of a FASTQ file?
+For example, here are a paried reads of 2 fq files in this project <br>
+`RNA_short_trimmed_1P.fq.gz`
+```
+@SRR6040095.1.1 HWI-ST840:508:HYLVFADXX:1:1101:1217:1966 length=101
+CCAGCTTGTAACCCGGGTGGGGGCAATAAGATCATGGAACATTGGTTCGATTCACCGAGTCGGG
++
+BCCDFFFFHHHHHJJIJCFGIJIIIJJJCHIGHIIJIIIIJIHGE;AEEFDEEDEEC@B=?BDD
+```
+`RNA_short_trimmed_2P.fq.gz`
+```
+@SRR6040095.1.2 HWI-ST840:508:HYLVFADXX:1:1101:1217:1966 length=101
+CATGGTTCAATTAGAATCAACCTACAGAGCCAATGTTGGATCTAAGTGACATCAGCCTGTTATCCTTCCACTGCCAAGAGCGGGAGGTTTTCGCTGCTCTG
++
+BCCFFBDEHHHHFHHIJJIJJJJJJIFHGGIIJIJIJIIJJIJIJJEGHIIHHIHIIHHHIJJIJGIHJGHIIIJIJHHHHFFD>BDBBDDDDDBDBDCDD
+
+```
+Fastq files are text files that store sequencing data, which contain the sequence information of the sequencing sequence (reads) and the corresponding sequencing quality information.<br>
+A FASTQ file normally uses four lines per sequence.
+The first line starts with "@", followed by Illumina sequencing identifiers (Sequence Identifiers) and description text (optional); the second line is the base sequence; the third line starts with "+", followed by Illumina sequencing Identifier and description (optional); the fourth line is the sequencing quality(ASCII format) of the corresponding sequence.  
+
+### * How is the quality of the data stored in the FASTQ files? How are paired reads identified?
+* the quality of sequence (4th line) is stored as ASCII characters that represent the Phred score.
+Phred quality score is used to indicate the measure of base quality in DNA sequencing. A Phred Score of 20 indicates the likelihood of finding 1 incorrect base call among 100 bases(In other words, the precision of the base call is 99% with a 1% chance of error).A Phred Score of 20 or above is acceptable usually.<br>
+To see the [Quality Score Encoding](https://support.illumina.com/help/BaseSpace_OLH_009008/Content/Source/Informatics/BS/QualityScoreEncoding_swBS.htm)
+* for the paired reads, the forward strand has header follows by `.1` and the reverse strand has **same** header follows by `.2`, The reverse reads are stored in another file and have the same order as the first file (forward strand). The examples has been given above`SRR6040095.1.1` `SRR6040095.1.2`.
+
+
+### * How is the quality of your data?
+### * What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
 
 ***
 
