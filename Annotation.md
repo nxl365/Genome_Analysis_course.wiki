@@ -260,13 +260,13 @@ mapper. It detects splice-junctions between exons and fusion reads.STAR is bette
         ├── SRR6040095_scaffold_11.1.fastq.gz  (have been trimmed at step 05, see below)
         └── SRR6040095_scaffold_11.2.fastq.gz  (have been trimmed at step 05, see below)
 
-```
 [nanxi@rackham2 05_RNA_short_trim]$ 
 ├── RNA_short_trimmed_1P.fq.gz  **
 ├── RNA_short_trimmed_1U.fq.gz
 ├── RNA_short_trimmed_2P.fq.gz  **
 └── RNA_short_trimmed_2U.fq.gz
 ```
+
 ### 2. Generating genome indexes
 * the reference assembly genome after masked `DNA_pilon_out.fasta.masked` has to be indexed.<br>
 * indexed reference genome output will be in `genome_index`
@@ -308,9 +308,11 @@ STAR can output alignments directly in binary `BAM` format,like below
 ^_<8B>^H^D^@^@^@^@^@<FF>^F^@BC^B^@4+<C5>}kئEqf<CB>A^\^NꅀQ@<87>hT^Df<9E><F3>^A^Ya^@<81>^Qf<80>a8#<C3>'<F3>^M|<C2>|3́<93>Q^T<A3>I\<90><EC><86>p<85>K^Q<^Dc^V<C1>^S<AE>^Ds<99>hЬ<AB>^K&Y7<B8>*<AE>D7"ESC^AMb\Ľ_x<AA><BA><FA><AE><FE><99>u<F9>1<C0>t?<DD><D5><D5><D5><D5>
 <F7>]]<DD><EF><D1>+W?<
 ```
+
 * 9 `*.final.out `  (upload to result)
 check the  mapping quality results
 Uniquely mapped reads % are over or around 80%, which is good. like below
+
 ```
  Started job on |       May 08 23:22:47
                              Started mapping on |       May 08 23:23:28
@@ -346,6 +348,4 @@ Uniquely mapped reads % are over or around 80%, which is good. like below
                  % of reads unmapped: too short |       2.26%
                 Number of reads unmapped: other |       0
                      % of reads unmapped: other |       0.00%
-
-
 ```
