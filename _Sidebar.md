@@ -25,7 +25,7 @@
 * [01_Genome long reads assembly](https://github.com/dreamy326/Genome_Analysis_course/wiki/1.-De-Novo-Genome-Assembly#01_genome-long-reads-assembly)
 * [02_Genome short reads Quality Control](https://github.com/dreamy326/Genome_Analysis_course/wiki/1.-De-Novo-Genome-Assembly#02_genome-short-reads-quality-control)
 * [03_Genome short reads alignment](https://github.com/dreamy326/Genome_Analysis_course/wiki/1.-De-Novo-Genome-Assembly#03_genome-short-reads-alignment)
-* [07_Genome polishing (Assembly improvment)](https://github.com/dreamy326/Genome_Analysis_course/wiki/1.-De-Novo-Genome-Assembly#07_genome-polishing-assembly-improvment)
+* [07_Assembly improvment(polishing)](https://github.com/dreamy326/Genome_Analysis_course/wiki/1.-De-Novo-Genome-Assembly#07_assembly-improvmentpolishing)
 * [08_Genome Assembly Evaluation](https://github.com/dreamy326/Genome_Analysis_course/wiki/1.-De-Novo-Genome-Assembly#08_genome-assembly-evaluation)
 
 ## [2. Annotation](https://github.com/dreamy326/Genome_Analysis_course/wiki/2.--Annotation)
