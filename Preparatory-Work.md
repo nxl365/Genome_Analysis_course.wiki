@@ -38,11 +38,14 @@ ln -s /proj/genomeanalysis2022/Genome_Analysis/4_Tean_Teh_2017 /home/nanxi/Genom
 ## 5. Check the Raw Data:
 * The `SRR*number` is SRA accessions. You'd better to keep data files with unique and informative names. The read files with which you will be working are named as their SRA accessions.
  
-* In the raw data directory:<br>
+* raw data directory:<br>
 (I only choose `scaffold_11` to analyse, then use all of these files followed by asterisk*)<br>
 we have **trimmed DNA illumina short reads** & **DNA pacbio long reads**<br>
 **some trimmed RNA illumina short reads** & **some untrimmed RNA illumina short reads**
+* we can search this SRR accession number in NCBI, get the which type of sample they belong to
+* we also can get which type of sample of Durio zibethinus in paper
 ```
+Genome
 ├── illumina_data
 │   ├── SRR6058604_scaffold_06.1P.fastq.gz
 │   ├── SRR6058604_scaffold_06.1U.fastq.gz
@@ -52,71 +55,71 @@ we have **trimmed DNA illumina short reads** & **DNA pacbio long reads**<br>
 │   ├── SRR6058604_scaffold_10.1U.fastq.gz
 │   ├── SRR6058604_scaffold_10.2P.fastq.gz
 │   ├── SRR6058604_scaffold_10.2U.fastq.gz
-│   ├── SRR6058604_scaffold_11.1P.fastq.gz **
+│   ├── SRR6058604_scaffold_11.1P.fastq.gz **      Durio zibethinus Musang King fruit stalk  (forward reads)
 │   ├── SRR6058604_scaffold_11.1U.fastq.gz
-│   ├── SRR6058604_scaffold_11.2P.fastq.gz **
+│   ├── SRR6058604_scaffold_11.2P.fastq.gz **      Durio zibethinus Musang King fruit stalk  (reverse reads)
 │   └── SRR6058604_scaffold_11.2U.fastq.gz
 ├── pacbio_data
 │   ├── SRR6037732_scaffold_06.fq.gz
 │   ├── SRR6037732_scaffold_10.fq.gz
-│   └── SRR6037732_scaffold_11.fq.gz  **
+│   └── SRR6037732_scaffold_11.fq.gz  **           Durio zibethinus Musang King fruit stalk
 └── transcriptome
     ├── trimmed
     │   ├── SRR6040092_scaffold_06.1.fastq.gz
     │   ├── SRR6040092_scaffold_06.2.fastq.gz
     │   ├── SRR6040092_scaffold_10.1.fastq.gz
     │   ├── SRR6040092_scaffold_10.2.fastq.gz
-    │   ├── SRR6040092_scaffold_11.1.fastq.gz **
-    │   ├── SRR6040092_scaffold_11.2.fastq.gz **
+    │   ├── SRR6040092_scaffold_11.1.fastq.gz **   Durio zibethinus Musang King: leaf (forward)
+    │   ├── SRR6040092_scaffold_11.2.fastq.gz **                                      (reverse)
     │   ├── SRR6040093_scaffold_06.1.fastq.gz
     │   ├── SRR6040093_scaffold_06.2.fastq.gz
     │   ├── SRR6040093_scaffold_10.1.fastq.gz
     │   ├── SRR6040093_scaffold_10.2.fastq.gz
-    │   ├── SRR6040093_scaffold_11.1.fastq.gz **
-    │   ├── SRR6040093_scaffold_11.2.fastq.gz **
+    │   ├── SRR6040093_scaffold_11.1.fastq.gz **   Durio zibethinus Musang King: root (forward)
+    │   ├── SRR6040093_scaffold_11.2.fastq.gz **                                      (reverse)
     │   ├── SRR6040094_scaffold_06.1.fastq.gz
     │   ├── SRR6040094_scaffold_06.2.fastq.gz
     │   ├── SRR6040094_scaffold_10.1.fastq.gz
     │   ├── SRR6040094_scaffold_10.2.fastq.gz
-    │   ├── SRR6040094_scaffold_11.1.fastq.gz **
-    │   ├── SRR6040094_scaffold_11.2.fastq.gz **
+    │   ├── SRR6040094_scaffold_11.1.fastq.gz **   Durio zibethinus Musang King: aril 2 (forward)
+    │   ├── SRR6040094_scaffold_11.2.fastq.gz **                                        (reverse)
     │   ├── SRR6040096_scaffold_06.1.fastq.gz
     │   ├── SRR6040096_scaffold_06.2.fastq.gz
     │   ├── SRR6040096_scaffold_10.1.fastq.gz
     │   ├── SRR6040096_scaffold_10.2.fastq.gz
-    │   ├── SRR6040096_scaffold_11.1.fastq.gz **
-    │   ├── SRR6040096_scaffold_11.2.fastq.gz **
+    │   ├── SRR6040096_scaffold_11.1.fastq.gz **   Durio zibethinus Musang King: stem (forward)
+    │   ├── SRR6040096_scaffold_11.2.fastq.gz **                                      (reverse)
     │   ├── SRR6040097_scaffold_06.1.fastq.gz
     │   ├── SRR6040097_scaffold_06.2.fastq.gz
     │   ├── SRR6040097_scaffold_10.1.fastq.gz
     │   ├── SRR6040097_scaffold_10.2.fastq.gz
-    │   ├── SRR6040097_scaffold_11.1.fastq.gz **
-    │   ├── SRR6040097_scaffold_11.2.fastq.gz **
+    │   ├── SRR6040097_scaffold_11.1.fastq.gz **   Durio zibethinus Musang King: aril 3 (forward)
+    │   ├── SRR6040097_scaffold_11.2.fastq.gz **                                        (reverse)
     │   ├── SRR6156066_scaffold_06.1.fastq.gz
     │   ├── SRR6156066_scaffold_06.2.fastq.gz
     │   ├── SRR6156066_scaffold_10.1.fastq.gz
     │   ├── SRR6156066_scaffold_10.2.fastq.gz
-    │   ├── SRR6156066_scaffold_11.1.fastq.gz **
-    │   ├── SRR6156066_scaffold_11.2.fastq.gz **
+    │   ├── SRR6156066_scaffold_11.1.fastq.gz **   Durio zibethinus Monthong: aril 2 (forward)
+    │   ├── SRR6156066_scaffold_11.2.fastq.gz **                                     (reverse)
     │   ├── SRR6156067_scaffold_06.1.fastq.gz
     │   ├── SRR6156067_scaffold_06.2.fastq.gz
     │   ├── SRR6156067_scaffold_10.1.fastq.gz
     │   ├── SRR6156067_scaffold_10.2.fastq.gz
-    │   ├── SRR6156067_scaffold_11.1.fastq.gz **
-    │   ├── SRR6156067_scaffold_11.2.fastq.gz **
+    │   ├── SRR6156067_scaffold_11.1.fastq.gz **   Durio zibethinus Monthong: aril 3 (forward)
+    │   ├── SRR6156067_scaffold_11.2.fastq.gz **                                     (reverse)
     │   ├── SRR6156069_scaffold_06.1.fastq.gz
     │   ├── SRR6156069_scaffold_06.2.fastq.gz
     │   ├── SRR6156069_scaffold_10.1.fastq.gz
     │   ├── SRR6156069_scaffold_10.2.fastq.gz
-    │   ├── SRR6156069_scaffold_11.1.fastq.gz **
-    │   └── SRR6156069_scaffold_11.2.fastq.gz **
+    │   ├── SRR6156069_scaffold_11.1.fastq.gz **   Durio zibethinus Monthong: aril 1 (forward)
+    │   └── SRR6156069_scaffold_11.2.fastq.gz **                                     (reverse)
     └── untrimmed
         ├── SRR6040095_scaffold_06.1.fastq.gz
         ├── SRR6040095_scaffold_06.2.fastq.gz
         ├── SRR6040095_scaffold_10.1.fastq.gz
         ├── SRR6040095_scaffold_10.2.fastq.gz
-        ├── SRR6040095_scaffold_11.1.fastq.gz **
-        └── SRR6040095_scaffold_11.2.fastq.gz **
+        ├── SRR6040095_scaffold_11.1.fastq.gz **   Durio zibethinus Musang King: aril 1 (forward)
+        └── SRR6040095_scaffold_11.2.fastq.gz **                                        (reverse)
 
 ```
 
