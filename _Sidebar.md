@@ -1,6 +1,7 @@
 ## [Home](https://github.com/dreamy326/Genome_Analysis_course/wiki)
 
 ## [Project plan](https://github.com/dreamy326/Genome_Analysis_course/wiki/Project-Plan)
+* [Pipeline](https://github.com/dreamy326/Genome_Analysis_course/wiki/Project-Plan#pipeline)
 
 ## [Preparatory Work](https://github.com/dreamy326/Genome_Analysis_course/wiki/Preparatory-Work)
 * [Working on UPPMAX](https://github.com/dreamy326/Genome_Analysis_course/wiki/Preparatory-Work#1-working-on-uppmax)
