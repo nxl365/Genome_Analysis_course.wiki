@@ -49,76 +49,159 @@ we can use trimming to trim low quality sequences and adapters.
 # 2. Reads preprocessing
 ## Trimmomatic
 * How many reads have been discarded after trimming?
-* How can this affect your future analyses and results?
-* How is the quality of your data after trimming?
-* What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+Read pairs:<br>
+before:<br>
+`SRR6040095_scaffold_11.1.fastq.gz` Total sequences:1494547
+`SRR6040095_scaffold_11.2.fastq.gz` Total sequences:1494547
+after<br>
+`RNA_short_trimmed_1P.fq.gz` Totalsequences: 1430486
+`RNA_short_trimmed_2P.fq.gz` Total sequences: 1430486
+so 1494547-1430486
 
+* How can this affect your future analyses and results?
+Trimmomatic removes the adapter and low-quality reads and raises the sequence quality, thus will be beneficial to RNA mapping in future analysis. But there might be a potentially negative effect if the deletion causes some missing of expression data.
+
+* How is the quality of your data after trimming?
+most of the adapter has been removed from the reads and all bases are in the green area.
+* What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+LEADING:3 remove low quality bases (bases with a quality of less than 3) from the beginning of read(5’ end)
+TRAILING:3 remove low quality bases (bases with a quality of less than 3) from the end of read(3’ end)
+SLIDINGWINDOW:4:20 scan the read with a 4 base window and cut when the average quality per base falls below 20
 ***
 # 3.Genome Assembly
 ## DNA assembly(Canu. Pilon. RepeatMasker)
 ## RNA assembly(Trinity)
-* What information can you get from the plots and reports given by the assembler (if you get any)?
-* What intermediate steps generate informative output about the assembly?
-* How many contigs do you expect? How many do you obtain?
-* What is the difference between a ‘contig’ and a ‘unitig’?
-* What is the difference between a ‘contig’ and a ‘scaffold’?
-* What are the k-mers? What k-mer(s) should you use? What are the problems and
-* benefits of choosing a small kmer? And a big k-mer?
-* Some assemblers can include a read-correction step before doing the assembly.
-* What is this step doing?
-* How different do different assemblers perform for the same data?
-* Can you see any other letter apart from AGTC in your assembly? If so, what are those?
+* **What information can you get from the plots and reports given by the assembler (if you get any)?
+check the output files, we can get summary of info, contig length or number sth like this.
 
+* What intermediate steps generate informative output about the assembly?
+Canu operates in three phases: correction, trimming and assembly. The correction phase will improve the accuracy of bases in reads. The trimming phase will trim reads to the portion that appears to be high-quality sequence, removing suspicious regions such as remaining SMRTbell adapter. The assembly phase will order the reads into contigs, generate consensus sequences and create graphs of alternate paths.
+
+* **How many contigs do you expect? How many do you obtain?
+661 contigs 
+
+* What is the difference between a ‘contig’ and a ‘unitig’?
+A contig is a set of overlapping DNA segments that together represent a consensus region of DNA. When the assembler searches for groups of overlapping fragments that together make a standard sequence, and do not overlap fragments with conflicting sequences. Such nondisputed and assembled groups of fragments are called unitigs. Contigs consist of one or more unitigs and a contiguous sequence of ordered unitigs is called contigs.
+
+* What is the difference between a ‘contig’ and a ‘scaffold’?
+Contigs are contiguous sequences because they are reconstructed from overlapping reads thus have no gaps. A scaffold is a portion of the genome sequence reconstructed by chaining contigs together using additional information about the relative position and orientation of the contigs in the genome, thus includes contigs and gaps.
+
+* What are the k-mers? What k-mer(s) should you use? What are the problems and
+benefits of choosing a small kmer? And a big k-mer?
+k-mers are subsequences of length k contained within a biological sequence and could be used to construct de Bruijn graph. I choose K-mer size of 49 according to the reference paper. Smaller k-mer length causes more overlap graphs and will be more complicated (the graph will have alternative paths if the k-mer is smaller than the repeated length of the sequence), but it could identify the reads with small overlaps. Bigger k-mer will create a less complexity de Bruijn graph and resolve repeat sequences easily but might miss the reads with small overlaps.
+
+* Some assemblers can include a read-correction step before doing the assembly.
+What is this step doing? 
+Canu : The correction phase will improve the accuracy of bases in reads. The trimming phase will trim reads to the portion that appears to be high-quality sequence, removing suspicious regions such as remaining SMRTbell adapter.
+
+* How different do different assemblers perform for the same data?
+use Canu for the long reads assambly, and we also use bwa to align the short reads to the assably genome of Canu, then use Plion to polish assembly genome . We can check the Quast show after bwa and Plion the genome's quality become better than Canu.that's a good method.
+PacBio long reads have higher error rate, while Illumina short reads will cost much time to do assembly, so we use both of them and get better quality assembly genome.
+
+* **Can you see any other letter apart from AGTC in your assembly? If so, what are those?
+There are Ns in my assembly which means represents any nucleotide. This [page](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=BlastHelp) shows a list of letters and the meanings in fasta files.
 
 ***
 
 # 4. Assembly evaluation
 ## QUAST
 * What do measures like N50, N90, etc. mean? How can they help you evaluate the
-* quality of your assembly? Which measure is the best to summarize the quality of
-* the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-* How does your assembly compare with the reference assembly? What can have
-* caused the differences?
-* Why do you think your assembly is better/worse than the public one?
-* When running metaQuast for a metagenome, it may happen that very few contigs
-* map back to the reference genomes.
-* Is this expected?
-* Does that mean your assembly is bad? Why?
+quality of your assembly? Which measure is the best to summarize the quality of
+the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+I also make some notes [here](https://github.com/dreamy326/Genome_Analysis_course/wiki/Supplement-Knowledge#concepts-n50-l50-ng50-lg50-na50-nga50-and-misassemblies.)
+Adding the sequence length of the contigs from longest to shortest and stop when they are including 50% or larger present of the total length, N50 is the length of the shortest contig used. N90 is similar with N50 but the contigs should including 90% or larger present of the total length. Larger N50 and N90 values means longer contigs, which means the assembly quality is higher. All of the measures should be used to summarize the quality of the assembly because a good assembly depends on many different factors. We need to consider N50 and N90 to know the length of contigs and the largest contig size to check the coverage on the reference genome, also compare the size of the genome, total size and number of ORFs, and the completeness with the reference genome.
 
+* How does your assembly compare with the reference assembly? What can have
+caused the differences?
+see the Quast result, our assembly genome has high genome fraction(%), but in the plot, assembly genome line higher than reference, means we have more contaminant or heterzygous gene.
+
+* **Why do you think your assembly is better/worse than the public one?
+worse.
+Eukaryotic genomes are large and complex, thus not easy to assemble. In the paper, before using the longer K-mer for assembly, they performed complex preprocessing and parameter optimization on the genome, but I did not perform these steps.
+
+* When running metaQuast for a metagenome, it may happen that very few contigs
+map back to the reference genomes.
+Is this expected?
+Does that mean your assembly is bad? Why?
+I don't need to do the metagenome for this paper, so skip this question.
 
 ***
 # 5. Annotation
 ## BRAKER. EggNOGmapper
-* What types of features are detected by the software? Which ones are more reliable a priori?
-* How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
-* Why is it more difficult to do the functional annotation in eukaryotic genomes?
-* How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+* **What types of features are detected by the software? Which ones are more reliable a priori?
+BRAKER: Coding regions (CDS), RNAs (rRNA, tRNA, tmRNA), signal peptides and repeat regions. eggNOGmapper: orthology entries.
+Those widely conserved regions will be more reliable. Since we are using eukaryotic genomes and there are introns in the coding regions, thus not very reliable.
+
+* **How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
+
+* **Why is it more difficult to do the functional annotation in eukaryotic genomes?
+The main reason is the presence of exons and introns, the introns should be correctly predicted. Multiple splicing of genes is also causing the function annotation in eukaryotic genomes more difficult because this will make one gene produce multiple proteins with different functions. It is necessary to provide transcriptome as evidence/hint in functional annotation of eukaryotic genomes in order to know the possibilities of multiple splicing of genes.
+
+* **How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+
 * How can you evaluate the quality of the obtained functional annotation?
+IGV.
+We could check the annotation from different tools and see if there is any consensus between them. We could also compare our result with known organisms or using BLAST to validate our annotation.
+
 * How comparable are the results obtained from two different structural annotation softwares?
+In this project, only BRAKER was used to do functional annotation so there is no different structural annotation software. Since we are using eukaryotic genome, I would like to infer that different software might perform differently. As I mentioned before, eukaryotic genome is hard to annotate due to the existence of introns and multiple splicing of genes. Prediction of multiple splicing might cause difference.
 
 ***
 # 6. Mapping
 ## BWA. STAR
 * What percentage of your reads map back to your contigs? Why do you think that is?
+
 * What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
-* What percentage of reads map to genes?
+One reason is that RNA reads mapped to multiple positions of the genome and STAR will ignore those reads. Multiple splicing of protein will also cause difficulty in mapping. Introns will cause gaps in the contigs and causing RNA reads not to map to these places. The deletion in the reference genome compared to the reads will causing the reads to be clipped. These problems usually happen in eukaryotes and not in prokaryotes.
+
+* **What percentage of reads map to genes?
+check the result we write in wiki
+
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?
-* What do you interpret from your read coverage differences across the genome?
-* Do you see big differences between replicates?
+The reads not mapped to genes could be checked in the results of HTseq. Those reads are either too short or because of other reasons, which means the RNA sequences might have low quality and multiple reads are mapped in the same position. Such questions are common for the eukaryotic genome we used.
+
+* ** What do you interpret from your read coverage differences across the genome?
+Those highly expressed genes have higher coverage than the less expressed genes. The coverage among the whole genome is different when it comes to expression data.
+
+* **Do you see big differences between replicates?
 
 ***
-# 7. Read counting
+# 7. Post-mapping analyses
+* What is the structure of a SAM file, and how does it relate to a BAM file?
+SAM file includes tab-separated values which contain the header for the read and name & position of the read on the reference sequence. The BAM file is compressed from a SAM file and it stores the same data only could be read by computers.
+
+***
+# 8. Read counting
 ## HTSeq
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+
+
+
 * In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+skip
 
 ***
-# 8. Expression analyses
+# 9. Expression analyses
 ## DESeq2 
 * If your expression results differ from those in the published article, why could it be?
-* How do the different samples and replicates cluster together?
+we only use scaffold_11;
+That could because of differences in dataset choosing, assemble, annotation or mapping. In this project, only a subset of original data has been used, which could cause leakage of genes because those genes are not included in the subset. During the genome assembly and annotation, using different tools and parameters could also cause differences in the genome. 
+
+
+* **How do the different samples and replicates cluster together?
+
+
 * What effect and implications has the p-value selection in the expression results?
+In this project, a p-value of 0.01 was chosen, which means there will be 1% of the possibility to be false when rejecting the null hypothesis and that is called false positive. The threshold of the p-value should depend on the stringency of the analysis, for example, a smaller p-value should be chosen when the conditions that are going to be compared have small differences.
+
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+Q-value is the p-value that has been corrected by the FDR method, which is important for multiple testing to avoid false positives. Q-value could be used to determine the statistical significance.
+
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?
+Raw counts should be provided to DEseq2 directly without any normalizations. DEseq2 will perform the normalization itself, so the total number of reads will be the same in all samples and that makes the counts per gene become comparable in different samples.
+
 * What would you do to increase the statistical power of your expression analysis?
+The statistical power could be increased by adding more replicates or adding more reads. Adding reads could examine more low expressed genes but adding replicates will be better for all genes. The replicates could be technical replicates or biological replicates. Technical replicates could check and avoid mistakes in technology, for example, noise associated with the equipment and the protocols. Biological replicates could provide evidence of whether the experimental effect is sustainable under different biological variables, thus increasing the statistical power.
+
 * In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?
+skip
