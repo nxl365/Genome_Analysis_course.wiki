@@ -45,9 +45,9 @@ refer to [video](https://www.youtube.com/watch?v=gm8PLsrL8z4)<br>
 ----------------------------------------------------
 
 # 2. Deseq for differential expression analysis
-* MV plot: [video](https://www.youtube.com/watch?v=OzNzO8qwwp0) and the corresponding [code](https://github.com/kpatel427/YouTubeTutorials/blob/main/runDESeq2.R)
-* PCA, MA plot, heatmap plot:[video1](https://www.youtube.com/watch?v=5z_1ziS0-5w)[video2](https://www.youtube.com/watch?v=ZjMfiPLuwN4), [code and report](https://github.com/ACSoupir/Bioinformatics_RNASeq/blob/master/Mouse_RNA_Seq_p53_genotoxic.md)
-## results table
+* how to do MA plot: [video](https://www.youtube.com/watch?v=OzNzO8qwwp0) and the corresponding [code](https://github.com/kpatel427/YouTubeTutorials/blob/main/runDESeq2.R)
+* how to do PCA, MA plot, heatmap plot:[video1](https://www.youtube.com/watch?v=5z_1ziS0-5w)[video2](https://www.youtube.com/watch?v=ZjMfiPLuwN4), [code and report](https://github.com/ACSoupir/Bioinformatics_RNASeq/blob/master/Mouse_RNA_Seq_p53_genotoxic.md)
+## Deseq results table
 for example(this table not from our project):
 ```
 res <- results( dds )
@@ -72,4 +72,13 @@ factors, taken over all samples.<br>
 * note： p values in res are NA (“not available”). This is DESeq’s way of reporting
 that all counts for this gene were zero, and hence not test was applied. In addition, p values can be
 assigned NA if the gene was excluded from analysis because it contained an extreme count outlier
+
+## PCA understand
+* simple PCA idea[video](https://www.youtube.com/watch?v=HMOI_lkzW08&t=5s)<br>
+
+<img width="956" alt="image" src="https://user-images.githubusercontent.com/90687628/169706010-37da3fc0-5f04-43fd-b4ee-d64826282542.png">
+<br>
+<img width="509" alt="image" src="https://user-images.githubusercontent.com/90687628/169706065-28e03d2c-a708-48f0-a2d0-a60b9587e29c.png">
+<img width="488" alt="image" src="https://user-images.githubusercontent.com/90687628/169706134-e76fcfd2-37cc-4c44-bfc1-ff89fe5042d2.png">
+
 
