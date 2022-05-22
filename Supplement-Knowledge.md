@@ -81,4 +81,5 @@ assigned NA if the gene was excluded from analysis because it contained an extre
 <img width="509" alt="image" src="https://user-images.githubusercontent.com/90687628/169706065-28e03d2c-a708-48f0-a2d0-a60b9587e29c.png">
 <img width="488" alt="image" src="https://user-images.githubusercontent.com/90687628/169706134-e76fcfd2-37cc-4c44-bfc1-ff89fe5042d2.png">
 
-
+## heatmap understand
+[vedio](https://www.youtube.com/watch?v=oMtDyOn2TCc)
