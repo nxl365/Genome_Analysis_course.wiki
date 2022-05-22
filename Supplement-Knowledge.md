@@ -1,23 +1,23 @@
-# Compare Multiple assemblies using QUAST
+# 1. Compare Multiple assemblies using QUAST
 refer to [Video1](https://www.youtube.com/watch?v=rLsEH2XIuIE)
-# Concepts: N50, L50, NG50, LG50, NA50, NGA50 and Misassemblies
+## Concepts: N50, L50, NG50, LG50, NA50, NGA50 and Misassemblies
 refer to [video 2](https://www.youtube.com/watch?v=ViXzKrQo25k)
-## N50, L50 - assembly
+### N50, L50 - assembly
 <img width="942" alt="image" src="https://user-images.githubusercontent.com/90687628/168853482-0ac68971-4580-4098-92d7-53d834f6ed0f.png"><br>
-## NG50, LG50 -genome
+### NG50, LG50 -genome
 <img width="939" alt="image" src="https://user-images.githubusercontent.com/90687628/168854502-55d689fc-6631-49a5-898c-ffbaf55a7dce.png"><br>
 * To campare with assemblys, NG50 is more meaningful than N50
-## NA50,NGA50
+### NA50,NGA50
 <img width="903" alt="image" src="https://user-images.githubusercontent.com/90687628/168857804-2c7e6110-5f70-4a93-8178-99fb3e722d50.png"><br>
-## Misassemblies
+### Misassemblies
 <img width="1008" alt="image" src="https://user-images.githubusercontent.com/90687628/168858716-c1053c10-c03d-4c41-9892-b61fed8d49b2.png"><br>
 * note:
 >if you have a good N50 or NG 50, but with much misassemblies, that' not good too.
 >bigger N50 or NG50 is better.
-# Check the QUAST plot 
+## Check the QUAST plot 
 refer to [video](https://www.youtube.com/watch?v=gm8PLsrL8z4)<br>
 [QUAST manual](https://sourceforge.net/p/quast/wiki/Manual%201.1/)
-## cumulative length plot of assembly with reference
+### cumulative length plot of assembly with reference
 * Cumulative length plot <br>
     This plot shows the growth rate of assemblies lengthes. The y-axis is the size of assembly and x-axis is the number of contigs in the assembly (from the largest one to the smallest one).
 
@@ -31,7 +31,7 @@ refer to [video](https://www.youtube.com/watch?v=gm8PLsrL8z4)<br>
 >if the red line is above on the dashed line, means maybe more contaminant in our assembly genome<br> 
 >if the red line is below the dashed line, means maybe missing some genetic info in our assembly genome. <br>
 <img width="638" alt="image" src="https://user-images.githubusercontent.com/90687628/168870116-2dd7f898-42f7-4600-9a66-d6227940e77a.png"><br>
-## GC% plot of assembly with reference
+### GC% plot of assembly with reference
 * GC content plot<br>
     This plot shows a distribution of percent of GC among contigs. The x value shows the percent of GC (from 0 to 100) and the y value show the total number of bp in contigs with such GC content. Typically, the distribution is similar to the Gaussian distribution. <br>
 
@@ -40,3 +40,9 @@ refer to [video](https://www.youtube.com/watch?v=gm8PLsrL8z4)<br>
 > if there are any sort of bumping or splitting or separation, means the compostion of GC of assembly genome is different from reference, and maybe have more contamination or missing some part of genome. <br>
 
 <img width="515" alt="image" src="https://user-images.githubusercontent.com/90687628/168870445-d1ba3cd3-a693-4b5b-82c7-7e7f62b2dccc.png">
+
+
+----------------------------------------------------
+
+# Deseq2 for differential expression analysis
+good [video](https://www.youtube.com/watch?v=OzNzO8qwwp0) and the corresponding [code](https://github.com/kpatel427/YouTubeTutorials/blob/main/runDESeq2.R)
