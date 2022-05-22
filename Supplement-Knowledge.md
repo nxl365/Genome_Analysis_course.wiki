@@ -68,5 +68,5 @@ factors, taken over all samples.<br>
 * log2FoldChange: effect size estimate.it tells us how much the gene’s expression seems to have changed in A condition in comparison to Control(reference) Condition B.(we can set the control condition or Deseq will set control alphabetically by default)<br>
 * Pvalue:  <br>
 * Padj:  Benjamini-Hochberg adjustment (BH-adjusted) p values. calculates for each gene an adjusted p value, which can solve the false positive problems.
-positives
+
 
