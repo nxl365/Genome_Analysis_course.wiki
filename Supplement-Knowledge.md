@@ -46,3 +46,27 @@ refer to [video](https://www.youtube.com/watch?v=gm8PLsrL8z4)<br>
 
 # 2. Deseq for differential expression analysis
 good [video](https://www.youtube.com/watch?v=OzNzO8qwwp0) and the corresponding [code](https://github.com/kpatel427/YouTubeTutorials/blob/main/runDESeq2.R)
+
+## results table
+for example(this table not from our project):
+```
+res <- results( dds )
+res
+## log2 fold change (MAP): treatment OHT vs Control
+## Wald test p-value: treatment OHT vs Control
+## DataFrame with 4000 rows and 6 columns
+## baseMean log2FoldChange lfcSE stat pvalue
+## <numeric> <numeric> <numeric> <numeric> <numeric>
+## ENSG00000000003 616.390 -0.04917 0.0868 -0.5667 0.57094
+## ENSG00000000005 0.553 -0.08167 0.1658 -0.4927 0.62225
+## ENSG00000000419 305.400 0.10779 0.0945 1.1405 0.25410
+## ENSG00000000457 184.341 0.00189 0.1196 0.0158 0.98742
+## ENSG00000000460 208.305 0.44504 0.1371 3.2456 0.00117
+```
+* baseMean: the average of the normalized count values (will be the MA plot x-axis in our project), dividing by size
+factors, taken over all samples.<br>
+* log2FoldChange: effect size estimate.it tells us how much the gene’s expression seems to have changed in A condition in comparison to Control(reference) Condition B.(we can set the control condition or Deseq will set control alphabetically by default)<br>
+* Pvalue:  <br>
+* Padj:  Benjamini-Hochberg adjustment (BH-adjusted) p values. calculates for each gene an adjusted p value, which can solve the false positive problems.
+positives
+
