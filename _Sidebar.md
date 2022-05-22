@@ -46,5 +46,5 @@
 ## [4. Transcriptome Assembly](https://github.com/dreamy326/Genome_Analysis_course/wiki/4.-Transcriptome-Assembly)
 
 ## [Supplement Knowledge](https://github.com/dreamy326/Genome_Analysis_course/wiki/Supplement-Knowledge)
-*[Compare Multiple assemblies using QUAST](https://github.com/dreamy326/Genome_Analysis_course/wiki/Supplement-Knowledge#compare-multiple-assemblies-using-quast)
+* [Compare Multiple assemblies using QUAST](https://github.com/dreamy326/Genome_Analysis_course/wiki/Supplement-Knowledge#compare-multiple-assemblies-using-quast)
 * [Deseq for differential expression](https://github.com/dreamy326/Genome_Analysis_course/wiki/Supplement-Knowledge#2-deseq-for-differential-expression-analysis)
