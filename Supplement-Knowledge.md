@@ -44,5 +44,5 @@ refer to [video](https://www.youtube.com/watch?v=gm8PLsrL8z4)<br>
 
 ----------------------------------------------------
 
-# Deseq2 for differential expression analysis
+# 2. Deseq for differential expression analysis
 good [video](https://www.youtube.com/watch?v=OzNzO8qwwp0) and the corresponding [code](https://github.com/kpatel427/YouTubeTutorials/blob/main/runDESeq2.R)
