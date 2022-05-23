@@ -192,32 +192,45 @@ In this project, only BRAKER was used to do functional annotation so there is no
 # 6. Mapping
 ## BWA. STAR
 * What percentage of your reads map back to your contigs? Why do you think that is?<br>
+[result](https://github.com/dreamy326/Genome_Analysis_course/wiki/2.--Annotation#output)
+from `*.final.out` for each pair of reads,Uniquely mapped reads % are over or around 80%, and multi-mapping reads rate are around 10%. so Overall the mapping rate is around 90%.
+```
+Uniquely mapped reads % |       87.68%
+% of reads mapped to multiple loci |       10.06%
+```
 
 * What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?<br>
 One reason is that RNA reads mapped to multiple positions of the genome and STAR will ignore those reads. Multiple splicing of protein will also cause difficulty in mapping. Introns will cause gaps in the contigs and causing RNA reads not to map to these places. The deletion in the reference genome compared to the reads will causing the reads to be clipped. These problems usually happen in eukaryotes and not in prokaryotes.
 
 * **What percentage of reads map to genes?<br>
-check the result we write in wiki
+from `*.final.out` for each pair of reads,Uniquely mapped reads % are over or around 80%, and multi-mapping reads rate are around 10%.
 
 * How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?<br>
-The reads not mapped to genes could be checked in the results of HTseq. Those reads are either too short or because of other reasons, which means the RNA sequences might have low quality and multiple reads are mapped in the same position. Such questions are common for the eukaryotic genome we used.
+for example of one.out `% of reads unmapped: too many mismatches |       0.00%; % of reads unmapped: too short | 2.26%`;
+Those reads are either too short or because of other reasons, which means the RNA sequences might have low quality and multiple reads are mapped in the same position. Such questions are common for the eukaryotic genome.
 
-* ** What do you interpret from your read coverage differences across the genome?<br>
+* What do you interpret from your read coverage differences across the genome?<br>
+IGV check the mapping.bam result, and the coverage is the histogram above on the bam region, higher bar means higher coverage( IGV tutorial show how to check this)<br>
 Those highly expressed genes have higher coverage than the less expressed genes. The coverage among the whole genome is different when it comes to expression data.
 
 * **Do you see big differences between replicates?<br>
+In our data, there are 3 biological replicates for each type simple(like 3 MK-fruits sample) . The mapping rates between them are almost no different and all values are around the same region.
 --------------------------------------------------------
 ***
 # 7. Post-mapping analyses
 * What is the structure of a SAM file, and how does it relate to a BAM file?<br>
-SAM file includes tab-separated values which contain the header for the read and name & position of the read on the reference sequence. The BAM file is compressed from a SAM file and it stores the same data only could be read by computers.
+SAM file includes tab-separated values which contain the header for the read and name & position of the read on the reference sequence. 
+The BAM file is compressed from a SAM file and it stores the same data only could be read by computers(binary representation).
 
 ----------------------------------------------------
 ***
 # 8. Read counting
 ## HTSeq
 * What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?<br>
-
+we should do normalization before differential expression analysis, since these raw counts are not normal distribution.<br> 
+we can see there are many 0 value counts match some gene, so may not most genes expressed.<br>
+Whether a gene is expressed is depends on the threshold we choose. If we are going to conclude low-expressed genes in our analysis we could set a low threshold. As for a gene, a count of 0 value might exist in some samples which could because of leakage in the expression or failed to be sequenced, but if a gene is 0 count in all samples, it probably not expressed.<br>
+There is no a clear threshold for how many counts would indicate a gene is expressed.
 
 
 * In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?<br>
@@ -232,20 +245,25 @@ we only use scaffold_11;
 That could because of differences in dataset choosing, assemble, annotation or mapping. In this project, only a subset of original data has been used, which could cause leakage of genes because those genes are not included in the subset. During the genome assembly and annotation, using different tools and parameters could also cause differences in the genome. 
 
 
-* **How do the different samples and replicates cluster together?<br>
-
+* How do the different samples and replicates cluster together?<br>
+see our result of Desque: clusters in [PCA plot](https://github.com/dreamy326/Genome_Analysis_course/wiki/3.-Differential-expression-analyses#pca) 
 
 * What effect and implications has the p-value selection in the expression results?<br>
-In this project, a p-value of 0.01 was chosen, which means there will be 1% of the possibility to be false when rejecting the null hypothesis and that is called false positive. The threshold of the p-value should depend on the stringency of the analysis, for example, a smaller p-value should be chosen when the conditions that are going to be compared have small differences.
+In this project, a adjusted p-value  < 0.05 was chosen, which means there will be 5% of the possibility to be false when rejecting the null hypothesis and that is called false positive. 
+The threshold of the p-value should depend on the stringency of the analysis, for example, a smaller p-value should be chosen when the conditions that are going to be compared have small differences.<br>
+Lower p-value means it would be more likely that the differences in the expression results are caused by non-random effect.
 
 * What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?<br>
 Q-value is the p-value that has been corrected by the FDR method, which is important for multiple testing to avoid false positives. Q-value could be used to determine the statistical significance.
 
 * Do you need a normalization step? What would you normalize against? Does DESeq do it?<br>
-Raw counts should be provided to DEseq2 directly without any normalizations. DEseq2 will perform the normalization itself, so the total number of reads will be the same in all samples and that makes the counts per gene become comparable in different samples.
+yes, we need normalization.Here, 
+Raw counts from Htseq should be provided to DEseq2 directly without any normalizations. Then DEseq2 will perform the normalization itself, so the total number of reads will be the same in all samples and that makes the counts per gene become comparable in different samples.
 
 * What would you do to increase the statistical power of your expression analysis?<br>
-The statistical power could be increased by adding more replicates or adding more reads. Adding reads could examine more low expressed genes but adding replicates will be better for all genes. The replicates could be technical replicates or biological replicates. Technical replicates could check and avoid mistakes in technology, for example, noise associated with the equipment and the protocols. Biological replicates could provide evidence of whether the experimental effect is sustainable under different biological variables, thus increasing the statistical power.
+The statistical power could be increased by adding more replicates or adding more reads. <br>
+Adding reads could examine more low expressed genes but adding replicates will be better for all genes. <br>
+The replicates could be technical replicates or biological replicates. Technical replicates could check and avoid mistakes in technology, for example, noise associated with the equipment and the protocols. Biological replicates could provide evidence of whether the experimental effect is sustainable under different biological variables, thus increasing the statistical power.
 
 * In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?<br>
 skip
