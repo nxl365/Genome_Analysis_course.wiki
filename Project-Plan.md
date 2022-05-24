@@ -33,7 +33,8 @@ the hollow line: we also can do that but not do.
 
 # Which analyses / softwares / running time
 these running time of tools we used are corrected after finishing the project, so these are the exact time each tool cost in the project!<br>
-![image](https://user-images.githubusercontent.com/90687628/170047731-29542181-cb2b-495b-b948-c50a1098ec92.png)
+![image](https://user-images.githubusercontent.com/90687628/170052295-f28b5392-83e2-4348-a4d6-e3780a1835f2.png)
+
 
 
 
