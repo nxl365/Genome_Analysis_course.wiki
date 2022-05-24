@@ -52,4 +52,5 @@ Keeping the metadata: Storing the metadata, usinh a spreadsheet like Excel.
 Organizing working directory: Data and code should be separated; keep data files with unique and informative names; generate folders or file names that start with a number; data files, especially big data files, should be compressed.
 All code written for this project will be hosted in GitHub.
 * See the [details](https://github.com/dreamy326/Genome_Analysis_course/wiki/Preparatory-Work#3-working-directory-structure) of our data management in the project .
+* Upload in Github: all code, useful analysis results(which size is possible to be uploaded), description of steps in wiki
 
