@@ -32,8 +32,8 @@ the hollow line: we also can do that but not do.
 
 
 # Which analyses / softwares / running time
-these running time of tools we used are corrected after finishing the project, so these are the exact time each tool cost in the project!
-<img width="431" alt="image" src="https://user-images.githubusercontent.com/90687628/170046581-3ef941f7-6a49-47a3-a8d2-25cb7ede06d3.png">
+these running time of tools we used are corrected after finishing the project, so these are the exact time each tool cost in the project!<br>
+![image](https://user-images.githubusercontent.com/90687628/170047731-29542181-cb2b-495b-b948-c50a1098ec92.png)
 
 
 
@@ -51,4 +51,5 @@ And during the long running time, I will try to understand the following analysi
 Keeping the metadata: Storing the metadata, usinh a spreadsheet like Excel.
 Organizing working directory: Data and code should be separated; keep data files with unique and informative names; generate folders or file names that start with a number; data files, especially big data files, should be compressed.
 All code written for this project will be hosted in GitHub.
+* See the [details](https://github.com/dreamy326/Genome_Analysis_course/wiki/Preparatory-Work#3-working-directory-structure) of our data management in the project .
 
