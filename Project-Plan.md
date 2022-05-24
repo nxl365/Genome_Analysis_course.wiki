@@ -9,24 +9,23 @@ The goal of the project is to analyse the durian fruit data as same as the paper
 * Get familiar with modern bioinformatics tools
 * Deeply understand the methods
 * Re-evaluate the paper’s biological conclusions
+## what Type of sample and data did the paper use
+Genomic analysis:  Musang King fruit stalk<br>
+Transcriptomic analysis:  3 Musang King fruit arils, 3 Monthong fruit arils, 3 Puang Manee fruit arils, 3 vegetative parts (stem, root, and leaf)  
+<img width="420" alt="image" src="https://user-images.githubusercontent.com/90687628/170029560-573dd061-711f-4844-af90-8ebe4af89807.png">
 
-## Type of sample
-* For genome assembly: DNA of stalk in the Durio zibethinus Musang King cultivar.
-* For transcriptome assembly and examining differential expression: RNA from different plant organs of the Musang King cultivar, including ripe fruit arils and stem, leaf, and roots; and RNA from ripe fruit arils of two other durian cultivars (Monthong and Puang Manee).
+## what Type of sample and data did we use
+<img width="446" alt="image" src="https://user-images.githubusercontent.com/90687628/170029061-ad8d5fd9-47c7-4a94-8880-ada2dc909841.png">
 
-## Type of data
-**genome assembly:**
-* generating 18.3 million PacBio single-molecule long reads (average read length of 6.2 kb).
-* using Illumina HiSeq 2500 to create Illumina reads for correcting error of the PacBio reads assembly.
-
-**Transcriptome assembly and examining differential expression:**
-* RNA-seq data (Illumina reads) from the different parts of the plant (leaf, root, stem and aril).
 
 # Pipeline
 <img width="255" alt="image" src="https://user-images.githubusercontent.com/90687628/169387977-8339bd37-3213-46e4-ace1-5d83744a8ee5.png"><br>
-the black line means common process, grey line means didn't do but can try.
+marked 4 main sections with 4 different colors. black color means the common part, may not belong to any section.
+the hollow line: we also can do that but not do.
 
-![V5_Genome analysis_pipeline](https://user-images.githubusercontent.com/90687628/169387790-69c9c29b-76e2-4abe-a317-312cb98388df.jpeg)
+
+![V6_Genome analysis_pipeline (1)](https://user-images.githubusercontent.com/90687628/170027780-618653bc-dee6-4355-9df9-dcc074eb8d17.jpeg)
+
 
 
 
