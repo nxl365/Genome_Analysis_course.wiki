@@ -3,12 +3,14 @@
 The goal of the project is to analyse the durian fruit data as same as the paper referenced.
 ### **research goals**
 * producing a draft genome assembly of the Durio zibethinus Musang King cultivar
-* producing a transcriptome assembly and examining differential expression of different plant organs from two different Durio zibethinus cultivars.
+* examining differential expression: between different plant organs (non-fruit and fruit), between fruits from two Durio zibethinus cultivars (MK MT)
+* producing a transcriptome assembly (extra task)
 
 ### **personal goals**
 * Get familiar with modern bioinformatics tools
 * Deeply understand the methods
 * Re-evaluate the paper’s biological conclusions
+
 ## what Type of sample and data did the paper use
 Genomic analysis:  Musang King fruit stalk<br>
 Transcriptomic analysis:  3 Musang King fruit arils, 3 Monthong fruit arils, 3 Puang Manee fruit arils, 3 vegetative parts (stem, root, and leaf)  
